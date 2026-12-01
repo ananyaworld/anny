@@ -586,6 +586,74 @@ body.light .theme-toggle .icon-moon {
 }
 
 
+/* BIRTHDAY COUNTDOWN — subtle glass detail */
+.birthday-note {
+  margin:0 auto 17px;
+  padding:13px 12px 11px;
+  border:1px solid rgba(225,207,255,.13);
+  border-radius:17px;
+  background:linear-gradient(145deg,rgba(215,184,255,.085),rgba(255,255,255,.025));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.07);
+}
+.birthday-eyebrow {
+  margin-bottom:8px;
+  color:rgba(232,220,249,.68);
+  font-size:9px;
+  font-weight:600;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+}
+.birthday-countdown {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:clamp(5px,2vw,11px);
+  font-variant-numeric:tabular-nums;
+}
+.birthday-countdown span {
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  min-width:36px;
+}
+.birthday-countdown strong {
+  color:#f5eaff;
+  font-size:clamp(19px,5vw,25px);
+  line-height:1.05;
+  font-weight:600;
+  letter-spacing:-.8px;
+}
+.birthday-countdown small {
+  margin-top:4px;
+  color:rgba(225,214,244,.58);
+  font-size:8px;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+}
+.birthday-countdown i {
+  align-self:flex-start;
+  padding-top:1px;
+  color:rgba(215,184,255,.48);
+  font-size:18px;
+  font-style:normal;
+}
+.birthday-message {
+  margin:10px auto 0;
+  max-width:270px;
+  color:rgba(248,241,255,.88);
+  font-size:11px;
+  line-height:1.55;
+}
+.birthday-date {
+  margin-top:7px;
+  color:rgba(215,184,255,.72);
+  font-size:9px;
+  letter-spacing:.08em;
+}
+@media(max-width:600px) {
+  .birthday-note { margin-bottom:14px; padding:11px 8px 9px; }
+}
+
 /* PREMIUM GLASS GIFT CARD — compact, balanced and GIF-first */
 .lock-box {
   width:min(100%, 360px);
@@ -796,6 +864,21 @@ body.light .theme-toggle .icon-moon {
     <div class="lock-heart">♡</div>
     <h2>A Little Secret</h2>
     <p>Enter your secret code to unlock</p>
+
+    <section class="birthday-note" aria-label="Birthday countdown and daily message">
+      <div class="birthday-eyebrow">A little countdown for you</div>
+      <div class="birthday-countdown" id="birthdayCountdown" aria-live="off">
+        <span><strong id="countDays">--</strong><small>days</small></span>
+        <i>:</i>
+        <span><strong id="countHours">--</strong><small>hours</small></span>
+        <i>:</i>
+        <span><strong id="countMinutes">--</strong><small>mins</small></span>
+        <i>:</i>
+        <span><strong id="countSeconds">--</strong><small>secs</small></span>
+      </div>
+      <div class="birthday-message" id="birthdayMessage" aria-live="polite"></div>
+      <div class="birthday-date">19 December ♡</div>
+    </section>
 
     <button class="lock-gif-frame" id="randomGifButton" type="button" aria-label="Show another random GIF">
       <img id="randomGifImage" alt="A cute animated surprise">
@@ -1440,6 +1523,70 @@ players.forEach((player, i) => {
 });
 
 
+
+/* BIRTHDAY COUNTDOWN + ONE PERSONAL MESSAGE PER INDIA CALENDAR DAY */
+(function initBirthdayCountdown() {
+  const birthdayTarget = Date.UTC(2026, 11, 19, 0, 0, 0) - (5.5 * 60 * 60 * 1000);
+  const dayMessages = [
+    "Ananya, the countdown begins… I hope today gives you a hundred little reasons to smile. ♡",
+    "A tiny reminder: your smile makes ordinary days feel special.",
+    "If I could gift you one thing today, it would be a chance to see yourself through my eyes.",
+    "You deserve soft mornings, happy surprises and all the love in the world.",
+    "Five minutes of your laugh could make my whole day. Keep smiling, birthday girl-to-be.",
+    "Some people make life brighter just by being themselves. You are one of them.",
+    "I hope something unexpectedly lovely happens to you today. You deserve it.",
+    "Your birthday is getting closer, but you are already my favourite reason to celebrate.",
+    "A little more magic, a little more laughter, and one day closer to your special day.",
+    "Never forget how precious, talented and wonderfully you-shaped you are.",
+    "Sending you a pocketful of hugs until I can give you a real one.",
+    "May today be gentle with you and full of tiny moments worth remembering.",
+    "Your presence is a gift. I hope you feel appreciated every single day.",
+    "Two days closer to celebrating the day the world got you. ♡",
+    "One more sleep closer to your birthday month’s sweetest moment.",
+    "Tomorrow is your day. I hope your heart is already feeling celebrated.",
+    "It's almost time, Ananya. Save your biggest smile for tomorrow. ♡"
+  ];
+  const countdown = document.getElementById("birthdayCountdown");
+  const message = document.getElementById("birthdayMessage");
+  if (!countdown || !message) return;
+
+  const parts = new Intl.DateTimeFormat("en-CA", {
+    timeZone:"Asia/Kolkata", year:"numeric", month:"2-digit", day:"2-digit"
+  }).formatToParts(new Date());
+  const local = Object.fromEntries(parts.map(part => [part.type, part.value]));
+  const localDate = new Date(Date.UTC(Number(local.year), Number(local.month)-1, Number(local.day)));
+  const birthdayDate = new Date(Date.UTC(2026, 11, 19));
+  const daysUntil = Math.round((birthdayDate - localDate) / 86400000);
+
+  if (daysUntil > 0) {
+    const messageIndex = Math.max(0, Math.min(dayMessages.length - 1, 17 - daysUntil));
+    message.textContent = dayMessages[messageIndex];
+  } else {
+    message.textContent = daysUntil === 0
+      ? "HAPPY BIRTHDAY, ANANYA! Today is all about you. Keep shining, keep smiling. I hope your day feels as beautiful as your heart. ♡"
+      : "I hope your birthday was as lovely and special as you are. Keep this little smile with you all year. ♡";
+  }
+
+  function updateCountdown() {
+    let remaining = birthdayTarget - Date.now();
+    if (remaining <= 0) {
+      countdown.innerHTML = '<span class="birthday-today">IT’S YOUR DAY ✨</span>';
+      return;
+    }
+    const days = Math.floor(remaining / 86400000);
+    remaining %= 86400000;
+    const hours = Math.floor(remaining / 3600000);
+    remaining %= 3600000;
+    const minutes = Math.floor(remaining / 60000);
+    const seconds = Math.floor((remaining % 60000) / 1000);
+    document.getElementById("countDays").textContent = String(days).padStart(2,"0");
+    document.getElementById("countHours").textContent = String(hours).padStart(2,"0");
+    document.getElementById("countMinutes").textContent = String(minutes).padStart(2,"0");
+    document.getElementById("countSeconds").textContent = String(seconds).padStart(2,"0");
+  }
+  updateCountdown();
+  setInterval(updateCountdown, 1000);
+})();
 
 /* RANDOM GIF SURPRISE — images from GitHub issue #4 */
 const surpriseGifs = [
