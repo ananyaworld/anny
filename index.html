@@ -96,13 +96,8 @@ body {
   justify-content:center;
   align-items:center;
   padding:20px;
-  background:
-    radial-gradient(ellipse at 50% 12%,rgba(150,105,190,.24),transparent 42%),
-    radial-gradient(ellipse at 12% 78%,rgba(173,92,139,.15),transparent 38%),
-    radial-gradient(ellipse at 90% 82%,rgba(105,91,164,.17),transparent 36%),
-    #080610;
+  background:#030308;
   transition:opacity .8s,visibility .8s;
-  isolation:isolate;
 }
 
 #lockScreen.unlocked {
@@ -903,157 +898,6 @@ body.light .theme-toggle .icon-moon {
     scroll-behavior:auto!important;
   }
 }
-
-/* ROMANTIC LOCK SCREEN FINISH — soft rose, lilac and candlelight */
-#lockScreen::before,
-#lockScreen::after {
-  content:"";
-  position:absolute;
-  z-index:-1;
-  width: min(78vw,560px);
-  aspect-ratio:1;
-  border-radius:50%;
-  pointer-events:none;
-  filter:blur(2px);
-}
-#lockScreen::before {
-  top:-34%;
-  left:-22%;
-  background:radial-gradient(circle,rgba(221,157,194,.15),rgba(221,157,194,0) 68%);
-  animation:romanticDrift 13s ease-in-out infinite alternate;
-}
-#lockScreen::after {
-  right:-28%;
-  bottom:-40%;
-  background:radial-gradient(circle,rgba(168,139,232,.18),rgba(168,139,232,0) 68%);
-  animation:romanticDrift 16s ease-in-out infinite alternate-reverse;
-}
-@keyframes romanticDrift {
-  from { transform:translate3d(-10px,-8px,0) scale(.94); }
-  to { transform:translate3d(22px,18px,0) scale(1.08); }
-}
-.lock-box {
-  position:relative;
-  border-color:rgba(255,220,239,.22);
-  background:
-    radial-gradient(ellipse at 50% 0%,rgba(239,190,222,.16),transparent 54%),
-    linear-gradient(150deg,rgba(255,255,255,.12),rgba(255,255,255,.025) 58%),
-    rgba(20,13,29,.76);
-  box-shadow:
-    0 28px 90px rgba(0,0,0,.48),
-    0 0 55px rgba(205,151,205,.10),
-    inset 0 1px 0 rgba(255,255,255,.24);
-}
-.lock-box::before {
-  content:"";
-  position:absolute;
-  inset:7px;
-  border:1px solid rgba(255,225,241,.075);
-  border-radius:23px;
-  pointer-events:none;
-}
-.lock-box .lock-heart {
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-  width:48px;
-  height:48px;
-  margin:0 auto 13px;
-  border:1px solid rgba(255,220,239,.22);
-  border-radius:50%;
-  background:linear-gradient(145deg,rgba(255,224,241,.17),rgba(192,154,229,.09));
-  color:#ffd8e9;
-  font-size:27px;
-  text-shadow:0 0 22px rgba(255,174,214,.55);
-  box-shadow:0 0 28px rgba(226,165,208,.13),inset 0 1px 0 rgba(255,255,255,.2);
-  animation:heartbeat 2s ease-in-out infinite;
-}
-.lock-eyebrow {
-  margin:0 0 9px;
-  color:rgba(245,202,224,.78);
-  font-size:8px;
-  font-weight:700;
-  letter-spacing:.22em;
-}
-.lock-box h2 {
-  margin-bottom:9px;
-  color:#fff8fc;
-  font-size:27px;
-  font-weight:600;
-  letter-spacing:-1px;
-  text-shadow:0 3px 25px rgba(239,190,222,.18);
-}
-.lock-box .lock-intro {
-  max-width:260px;
-  margin:0 auto 17px;
-  color:rgba(248,232,243,.72);
-  font-size:11px;
-  line-height:1.65;
-}
-.lock-box #secretInput {
-  border-color:rgba(255,220,239,.18);
-  background:rgba(255,255,255,.055);
-  box-shadow:inset 0 1px 5px rgba(0,0,0,.12);
-  letter-spacing:.08em;
-  transition:border-color .25s,box-shadow .25s,background .25s;
-}
-.lock-box #secretInput::placeholder { color:rgba(245,229,241,.42); }
-.lock-box #secretInput:focus {
-  border-color:rgba(244,190,220,.72);
-  background:rgba(255,255,255,.085);
-  box-shadow:0 0 0 3px rgba(226,165,208,.10),0 0 22px rgba(226,165,208,.09);
-}
-.lock-box #unlockButton {
-  position:relative;
-  overflow:hidden;
-  background:linear-gradient(110deg,#f4d9e8 0%,#e4cef8 52%,#f5d8e7 100%);
-  color:#332036;
-  box-shadow:0 8px 25px rgba(211,153,197,.22),inset 0 1px 0 rgba(255,255,255,.78);
-  letter-spacing:.015em;
-}
-.lock-box #unlockButton::after {
-  content:"";
-  position:absolute;
-  top:-60%;
-  left:-35%;
-  width:24%;
-  height:220%;
-  transform:rotate(24deg);
-  background:rgba(255,255,255,.32);
-  filter:blur(8px);
-  transition:left .6s ease;
-}
-.lock-box #unlockButton:hover::after { left:115%; }
-.lock-box #unlockButton:hover {
-  box-shadow:0 10px 30px rgba(211,153,197,.3),inset 0 1px 0 rgba(255,255,255,.8);
-}
-.birthday-heading { color:rgba(249,220,236,.82); }
-.birthday-sparkle { color:#f1bfd8; text-shadow:0 0 12px rgba(241,191,216,.45); }
-.countdown-tile {
-  border-color:rgba(255,222,239,.2);
-  background:
-    linear-gradient(145deg,rgba(255,235,246,.16),rgba(206,174,235,.055) 72%),
-    rgba(183,148,220,.065);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 8px 22px rgba(0,0,0,.13),0 0 18px rgba(224,170,207,.045);
-}
-.countdown-tile strong { text-shadow:0 2px 18px rgba(247,194,222,.28); }
-.birthday-date { color:rgba(247,215,233,.88); }
-.daily-message-card {
-  border-color:rgba(255,222,239,.17);
-  background:linear-gradient(135deg,rgba(255,225,240,.105),rgba(205,174,235,.065));
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.17),0 8px 24px rgba(0,0,0,.08);
-}
-.daily-message-label { color:rgba(246,207,229,.82); }
-.birthday-message { color:rgba(255,246,251,.94); }
-@media(max-width:600px) {
-  .lock-box::before { border-radius:20px; }
-  .lock-eyebrow { font-size:7px; letter-spacing:.18em; }
-  .lock-box h2 { font-size:25px; }
-}
-@media(prefers-reduced-motion:reduce) {
-  #lockScreen::before,#lockScreen::after,.lock-box .lock-heart { animation:none; }
-}
-
 </style>
 </head>
 
@@ -1068,9 +912,8 @@ body.light .theme-toggle .icon-moon {
 <div id="lockScreen">
   <div class="lock-box">
     <div class="lock-heart">♡</div>
-    <div class="lock-eyebrow">A LITTLE SOMETHING, JUST FOR YOU</div>
     <h2>A Little Secret</h2>
-    <p class="lock-intro">A tiny world of love is waiting behind this code.</p>
+    <p>Enter your secret code to unlock</p>
 
     <section class="birthday-area" aria-label="Birthday countdown and daily message">
       <div class="birthday-heading">
