@@ -586,72 +586,122 @@ body.light .theme-toggle .icon-moon {
 }
 
 
-/* BIRTHDAY COUNTDOWN — subtle glass detail */
-.birthday-note {
-  margin:0 auto 17px;
-  padding:13px 12px 11px;
-  border:1px solid rgba(225,207,255,.13);
-  border-radius:17px;
-  background:linear-gradient(145deg,rgba(215,184,255,.085),rgba(255,255,255,.025));
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.07);
+/* ROMANTIC APPLE-INSPIRED BIRTHDAY COUNTDOWN */
+.birthday-area {
+  width:100%;
+  margin:18px auto 19px;
+  text-align:center;
 }
-.birthday-eyebrow {
-  margin-bottom:8px;
-  color:rgba(232,220,249,.68);
-  font-size:9px;
-  font-weight:600;
-  letter-spacing:.14em;
-  text-transform:uppercase;
-}
-.birthday-countdown {
+.birthday-heading {
   display:flex;
   align-items:center;
   justify-content:center;
-  gap:clamp(5px,2vw,11px);
+  gap:9px;
+  margin:0 0 12px;
+  color:rgba(239,225,255,.76);
+  font-size:9px;
+  font-weight:650;
+  letter-spacing:.17em;
+}
+.birthday-sparkle { color:#d9b8ff; font-size:13px; }
+.birthday-countdown {
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:8px;
+  width:100%;
   font-variant-numeric:tabular-nums;
 }
-.birthday-countdown span {
+.countdown-tile {
+  min-width:0;
+  min-height:66px;
   display:flex;
   flex-direction:column;
+  justify-content:center;
   align-items:center;
-  min-width:36px;
+  padding:10px 3px 8px;
+  border:1px solid rgba(255,255,255,.19);
+  border-radius:17px;
+  background:
+    linear-gradient(145deg,rgba(255,255,255,.15),rgba(255,255,255,.045) 70%),
+    rgba(183,148,220,.075);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.19),0 8px 22px rgba(0,0,0,.12);
+  backdrop-filter:blur(22px) saturate(160%);
+  -webkit-backdrop-filter:blur(22px) saturate(160%);
 }
-.birthday-countdown strong {
-  color:#f5eaff;
-  font-size:clamp(19px,5vw,25px);
-  line-height:1.05;
-  font-weight:600;
-  letter-spacing:-.8px;
+.countdown-tile strong {
+  color:#fff8ff;
+  font-size:clamp(21px,5.5vw,27px);
+  font-weight:620;
+  line-height:1;
+  letter-spacing:-1.1px;
+  text-shadow:0 2px 16px rgba(218,180,255,.22);
 }
-.birthday-countdown small {
-  margin-top:4px;
-  color:rgba(225,214,244,.58);
+.countdown-tile small {
+  margin-top:7px;
+  color:rgba(238,224,250,.67);
   font-size:8px;
-  letter-spacing:.08em;
+  font-weight:600;
+  letter-spacing:.12em;
   text-transform:uppercase;
 }
-.birthday-countdown i {
-  align-self:flex-start;
-  padding-top:1px;
-  color:rgba(215,184,255,.48);
-  font-size:18px;
-  font-style:normal;
-}
-.birthday-message {
-  margin:10px auto 0;
-  max-width:270px;
-  color:rgba(248,241,255,.88);
-  font-size:11px;
-  line-height:1.55;
-}
 .birthday-date {
-  margin-top:7px;
-  color:rgba(215,184,255,.72);
-  font-size:9px;
+  margin:11px 0 13px;
+  color:rgba(233,213,255,.82);
+  font-size:10px;
+  letter-spacing:.12em;
+}
+.birthday-date span { color:#f3c8df; font-size:13px; }
+.daily-message-card {
+  padding:12px 14px 13px;
+  border:1px solid rgba(255,255,255,.14);
+  border-radius:17px;
+  background:linear-gradient(135deg,rgba(255,255,255,.095),rgba(211,174,255,.055));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.13);
+  backdrop-filter:blur(18px);
+  -webkit-backdrop-filter:blur(18px);
+}
+.daily-message-label {
+  margin-bottom:7px;
+  color:rgba(224,198,255,.75);
+  font-size:8px;
+  font-weight:650;
+  letter-spacing:.14em;
+}
+.daily-message-label span { color:#f1c7df; margin-right:4px; }
+.birthday-message {
+  max-width:280px;
+  margin:0 auto;
+  color:rgba(255,249,255,.92);
+  font-size:11px;
+  line-height:1.6;
+  letter-spacing:.005em;
+}
+.birthday-today {
+  grid-column:1/-1;
+  padding:15px 8px;
+  color:#fff5ff;
+  font-size:15px;
+  font-weight:700;
   letter-spacing:.08em;
+  border:1px solid rgba(255,255,255,.2);
+  border-radius:17px;
+  background:linear-gradient(135deg,rgba(255,220,241,.17),rgba(205,173,255,.16));
 }
 @media(max-width:600px) {
-  .birthday-note { margin-bottom:14px; padding:11px 8px 9px; }
+  .birthday-area { margin:14px auto 16px; }
+  .birthday-countdown { gap:6px; }
+  .countdown-tile { min-height:60px; border-radius:14px; }
+  .countdown-tile small { font-size:7px; letter-spacing:.09em; }
+  .daily-message-card { padding:11px 10px 12px; }
+}
+@media(max-height:690px) {
+  .birthday-area { margin:10px auto 12px; }
+  .countdown-tile { min-height:53px; }
+  .birthday-date { margin:8px 0 9px; }
+  .daily-message-card { padding:9px 11px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .countdown-tile,.daily-message-card { backdrop-filter:none; -webkit-backdrop-filter:none; }
 }
 
 /* PREMIUM GLASS GIFT CARD — compact, balanced and GIF-first */
@@ -865,19 +915,23 @@ body.light .theme-toggle .icon-moon {
     <h2>A Little Secret</h2>
     <p>Enter your secret code to unlock</p>
 
-    <section class="birthday-note" aria-label="Birthday countdown and daily message">
-      <div class="birthday-eyebrow">A little countdown for you</div>
-      <div class="birthday-countdown" id="birthdayCountdown" aria-live="off">
-        <span><strong id="countDays">--</strong><small>days</small></span>
-        <i>:</i>
-        <span><strong id="countHours">--</strong><small>hours</small></span>
-        <i>:</i>
-        <span><strong id="countMinutes">--</strong><small>mins</small></span>
-        <i>:</i>
-        <span><strong id="countSeconds">--</strong><small>secs</small></span>
+    <section class="birthday-area" aria-label="Birthday countdown and daily message">
+      <div class="birthday-heading">
+        <span class="birthday-sparkle">✧</span>
+        <span>COUNTING DOWN TO YOU</span>
+        <span class="birthday-sparkle">✧</span>
       </div>
-      <div class="birthday-message" id="birthdayMessage" aria-live="polite"></div>
-      <div class="birthday-date">19 December ♡</div>
+      <div class="birthday-countdown" id="birthdayCountdown" aria-live="off">
+        <div class="countdown-tile"><strong id="countDays">--</strong><small>Days</small></div>
+        <div class="countdown-tile"><strong id="countHours">--</strong><small>Hours</small></div>
+        <div class="countdown-tile"><strong id="countMinutes">--</strong><small>Minutes</small></div>
+        <div class="countdown-tile"><strong id="countSeconds">--</strong><small>Seconds</small></div>
+      </div>
+      <div class="birthday-date">19 December <span>♡</span></div>
+      <div class="daily-message-card">
+        <div class="daily-message-label"><span>✦</span> YOUR LITTLE DAILY NOTE</div>
+        <div class="birthday-message" id="birthdayMessage" aria-live="polite"></div>
+      </div>
     </section>
 
     <button class="lock-gif-frame" id="randomGifButton" type="button" aria-label="Show another random GIF">
