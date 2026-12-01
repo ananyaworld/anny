@@ -1,1 +1,1527 @@
-html
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#030308">
+<title>For You ❤️</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+:root {
+  --bg:#030308;
+  --card:rgba(255,255,255,.055);
+  --text:#fff;
+  --muted:#a3a3b5;
+  --accent:#d7b8ff;
+  --border:rgba(255,255,255,.12);
+  --track:rgba(150,150,170,.24);
+}
+
+body.light {
+  --bg:#f4f1fa;
+  --card:rgba(255,255,255,.78);
+  --text:#171321;
+  --muted:#777184;
+  --accent:#8a5bd1;
+  --border:rgba(30,20,50,.12);
+  --track:rgba(80,65,110,.18);
+}
+
+*, *::before, *::after {
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+html { scroll-behavior:smooth; }
+
+body {
+  min-height:100vh;
+  background:radial-gradient(ellipse at 50% 0%,rgba(74,52,120,.19),transparent 45%),var(--bg);
+  color:var(--text);
+  font-family:Inter,sans-serif;
+  overflow-x:hidden;
+  transition:background .6s,color .6s;
+}
+
+#stars {
+  position:fixed;
+  inset:0;
+  width:100%;
+  height:100%;
+  z-index:0;
+  pointer-events:none;
+}
+
+.shooting-star {
+  position:fixed;
+  width:130px;
+  height:2px;
+  background:linear-gradient(90deg,transparent,white,transparent);
+  opacity:0;
+  transform:rotate(-35deg);
+  animation:shoot 5s linear infinite;
+  z-index:0;
+  pointer-events:none;
+}
+
+.shooting-star.one {
+  top:15%;
+  right:-150px;
+  animation-delay:1s;
+}
+
+.shooting-star.two {
+  top:48%;
+  right:-150px;
+  animation-delay:7s;
+}
+
+@keyframes shoot {
+  0% { transform:translate(0,0) rotate(-35deg);opacity:0; }
+  5% { opacity:1; }
+  18% { transform:translate(-650px,420px) rotate(-35deg);opacity:0; }
+  100% { opacity:0; }
+}
+
+/* SECRET LOCK SCREEN */
+
+#lockScreen {
+  position:fixed;
+  inset:0;
+  z-index:10000;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  padding:20px;
+  background:#030308;
+  transition:opacity .8s,visibility .8s;
+}
+
+#lockScreen.unlocked {
+  opacity:0;
+  visibility:hidden;
+  pointer-events:none;
+}
+
+.lock-box {
+  width:100%;
+  max-width:370px;
+  padding:40px 25px;
+  text-align:center;
+  border:1px solid rgba(255,255,255,.15);
+  border-radius:25px;
+  background:rgba(255,255,255,.06);
+  backdrop-filter:blur(20px);
+  -webkit-backdrop-filter:blur(20px);
+  box-shadow:0 20px 70px rgba(0,0,0,.5);
+  animation:lockAppear 1s ease;
+}
+
+@keyframes lockAppear {
+  from { opacity:0;transform:translateY(25px) scale(.95); }
+  to { opacity:1;transform:translateY(0) scale(1); }
+}
+
+.lock-heart {
+  font-size:5px;
+  color:#d7b8ff;
+  margin-bottom:15px;
+  animation:heartbeat 1.5s infinite;
+}
+
+@keyframes heartbeat {
+  50% { transform:scale(1.15); }
+}
+
+.lock-box h2 {
+  color:white;
+  font-size:25px;
+  margin-bottom:10px;
+}
+
+.lock-box p {
+  color:#aaa;
+  font-size:13px;
+  margin-bottom:20px;
+}
+
+#secretInput {
+  display:block;
+  width:100%;
+  padding:15px;
+  border-radius:13px;
+  border:1px solid rgba(255,255,255,.2);
+  background:rgba(255,255,255,.08);
+  color:white;
+  text-align:center;
+  font-family:inherit;
+  font-size:16px;
+  outline:none;
+  margin-bottom:15px;
+  -webkit-appearance:none;
+}
+
+#secretInput:focus { border-color:#d7b8ff; }
+
+.lock-box button {
+  display:block;
+  width:100%;
+  padding:15px;
+  border:0;
+  border-radius:13px;
+  background:#d7b8ff;
+  color:#171020;
+  font-family:inherit;
+  font-weight:700;
+  font-size:15px;
+  cursor:pointer;
+  transition:.3s;
+  -webkit-appearance:none;
+}
+
+.lock-box button:hover { transform:scale(1.03); }
+
+#errorMessage {
+  color:#ff8499;
+  margin:15px 0 0;
+  min-height:16px;
+}
+
+/* TOP BAR */
+
+.topbar {
+  position:relative;
+  z-index:2;
+  display:flex;
+  justify-content:flex-end;
+  align-items:center;
+  gap:10px;
+  padding:18px 5%;
+}
+
+.icon-btn {
+  position:relative;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:36px;
+  height:36px;
+  border:1px solid var(--border);
+  background:var(--card);
+  color:var(--text);
+  border-radius:50%;
+  font-family:inherit;
+  font-size:15px;
+  text-decoration:none;
+  line-height:1;
+  cursor:pointer;
+  backdrop-filter:blur(15px);
+  -webkit-backdrop-filter:blur(15px);
+  overflow:hidden;
+  box-shadow:0 6px 18px rgba(0,0,0,.15);
+  transition:transform .4s,background .5s,border-color .5s;
+}
+
+.icon-btn:hover {
+  transform:scale(1.1) translateY(-2px);
+  border-color:var(--accent);
+  box-shadow:0 8px 24px rgba(215,184,255,.22);
+}
+
+.icon-btn:active { transform:scale(.92); }
+
+.yt-channel-btn {
+  width:auto;
+  padding:0 13px;
+  border-radius:999px;
+}
+
+.yt-channel-btn span {
+  display:inline-flex;
+  align-items:center;
+  gap:4px;
+  white-space:nowrap;
+  transition:transform .4s;
+}
+
+.yt-channel-btn:hover span { transform:scale(1.08); }
+
+.theme-toggle .icon-sun,
+.theme-toggle .icon-moon {
+  position:absolute;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  transition:transform .65s,opacity .45s;
+  will-change:transform,opacity;
+}
+
+.theme-toggle .icon-sun {
+  opacity:1;
+  transform:rotate(0deg) scale(1);
+}
+
+.theme-toggle .icon-moon {
+  opacity:0;
+  transform:rotate(-135deg) scale(.3);
+}
+
+body.light .theme-toggle .icon-sun {
+  opacity:0;
+  transform:rotate(135deg) scale(.3);
+}
+
+body.light .theme-toggle .icon-moon {
+  opacity:1;
+  transform:rotate(0deg) scale(1);
+}
+
+.announce-btn span {
+  display:inline-block;
+  transition:transform .4s;
+}
+
+.announce-btn:hover span { transform:rotate(-14deg) scale(1.12); }
+
+/* SONG CARDS */
+
+.container {
+  position:relative;
+  z-index:1;
+  width:min(100% - 32px,760px);
+  margin:0 auto;
+  padding:10px 0 80px;
+}
+
+.song-card {
+  width:100%;
+  margin:0 auto 42px;
+  padding:17px;
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:27px;
+  backdrop-filter:blur(20px);
+  -webkit-backdrop-filter:blur(20px);
+  box-shadow:0 20px 50px rgba(0,0,0,.22);
+  animation:appear .9s ease both;
+  transition:background .5s,border .5s,transform .4s;
+}
+
+.song-card:hover { transform:translateY(-4px); }
+
+@keyframes appear {
+  from { opacity:0;transform:translateY(35px); }
+  to { opacity:1;transform:translateY(0); }
+}
+
+.song-image {
+  display:block;
+  width:100%;
+  aspect-ratio:1/1;
+  object-fit:contain;
+  background:rgba(0,0,0,.18);
+  border-radius:19px;
+  margin-bottom:20px;
+}
+
+.player { padding:7px 5px 5px; }
+
+.song-heading {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  margin-bottom:15px;
+}
+
+.song-title {
+  font-size:17px;
+  font-weight:600;
+  letter-spacing:-.3px;
+}
+
+/* PLAYER CONTROLS */
+
+.player-controls {
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+
+.play-btn {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:47px;
+  height:47px;
+  flex-shrink:0;
+  border:0;
+  border-radius:50%;
+  background:var(--accent);
+  color:#171020;
+  font-family:inherit;
+  font-size:18px;
+  line-height:1;
+  cursor:pointer;
+  transition:.25s;
+  -webkit-appearance:none;
+  -webkit-tap-highlight-color:transparent;
+}
+
+.play-btn:hover { transform:scale(1.08); }
+
+.progress-area {
+  flex:1;
+  min-width:0;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+}
+
+.timeline {
+  display:flex;
+  flex-direction:column;
+  gap:7px;
+}
+
+.buffer-track {
+  width:100%;
+  height:2px;
+  overflow:hidden;
+  border-radius:10px;
+  background:var(--track);
+}
+
+.buffer-fill {
+  display:block;
+  width:0%;
+  height:100%;
+  border-radius:inherit;
+  background:var(--accent);
+  opacity:.8;
+  transition:width .2s linear;
+}
+
+.progress {
+  display:block;
+  width:100%;
+  height:4px;
+  margin:0;
+  -webkit-appearance:none;
+  appearance:none;
+  background:var(--track);
+  border-radius:10px;
+  cursor:pointer;
+  outline:none;
+  touch-action:pan-y;
+}
+
+.progress::-webkit-slider-thumb {
+  -webkit-appearance:none;
+  appearance:none;
+  width:11px;
+  height:11px;
+  border-radius:50%;
+  background:var(--accent);
+  box-shadow:0 0 0 3px rgba(215,184,255,.13);
+}
+
+.progress::-moz-range-thumb {
+  width:11px;
+  height:11px;
+  border:0;
+  border-radius:50%;
+  background:var(--accent);
+  box-shadow:0 0 0 3px rgba(215,184,255,.13);
+}
+
+.time {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  font-size:10px;
+  color:var(--muted);
+  margin-top:4px;
+  font-variant-numeric:tabular-nums;
+}
+
+.buffer-status {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:8px;
+  margin-top:8px;
+  color:var(--muted);
+  font-size:9px;
+  line-height:1.3;
+}
+
+.buffer-label.loading { color:var(--accent); }
+
+.mp3-loader {
+  display:none;
+  width:15px;
+  height:15px;
+  flex-shrink:0;
+  border:2px solid rgba(215,184,255,.25);
+  border-top-color:var(--accent);
+  border-radius:50%;
+  animation:mp3Spin .7s linear infinite;
+}
+
+.mp3-loader.active { display:inline-block; }
+
+@keyframes mp3Spin {
+  to { transform:rotate(360deg); }
+}
+
+.extra-controls {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  margin-top:17px;
+  flex-wrap:wrap;
+}
+
+.control-group {
+  display:flex;
+  align-items:center;
+  gap:7px;
+}
+
+.small-control {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  text-decoration:none;
+  border:1px solid var(--border);
+  background:rgba(150,150,170,.08);
+  color:var(--text);
+  height:34px;
+  min-width:36px;
+  padding:0 9px;
+  border-radius:10px;
+  font-family:inherit;
+  font-size:12px;
+  line-height:1;
+  cursor:pointer;
+  transition:.2s;
+  -webkit-tap-highlight-color:transparent;
+}
+
+.small-control:hover { transform:scale(1.08); }
+
+.small-control.active {
+  color:var(--accent);
+  border-color:var(--accent);
+  background:rgba(160,120,220,.12);
+}
+
+/* VOLUME */
+
+.volume-wrap {
+  display:inline-flex;
+  align-items:center;
+  gap:9px;
+  color:var(--muted);
+  font-size:11px;
+  font-weight:600;
+  line-height:1;
+}
+
+.volume {
+  display:block;
+  width:100px;
+  margin:0;
+  accent-color:var(--accent);
+  cursor:pointer;
+  height:4px;
+  -webkit-appearance:none;
+  appearance:none;
+  background:var(--track);
+  border-radius:10px;
+  outline:none;
+}
+
+.volume::-webkit-slider-thumb {
+  -webkit-appearance:none;
+  appearance:none;
+  width:10px;
+  height:10px;
+  border-radius:50%;
+  background:var(--accent);
+}
+
+.volume::-moz-range-thumb {
+  width:10px;
+  height:10px;
+  border:0;
+  border-radius:50%;
+  background:var(--accent);
+}
+
+.player-message {
+  min-height:14px;
+  margin-top:9px;
+  font-size:10px;
+  color:var(--muted);
+  overflow-wrap:anywhere;
+}
+
+.player-message.error { color:#ff8499; }
+
+/* YOUTUBE VIDEOS */
+
+.youtube-embed {
+  position:relative;
+  width:100%;
+  aspect-ratio:16 / 9;
+  overflow:hidden;
+  border-radius:19px;
+  background:rgba(0,0,0,.25);
+}
+
+.youtube-embed iframe {
+  display:block;
+  width:100%;
+  height:100%;
+  border:0;
+}
+
+.youtube-card-title {
+  font-size:17px;
+  font-weight:600;
+  letter-spacing:-.3px;
+  margin:4px 5px 14px;
+}
+
+/* BOTTOM ICON */
+
+.bottom-icon-wrap {
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  width:100%;
+  margin-top:10px;
+}
+
+.bottom-icon {
+  display:block;
+  width:48px;
+  height:48px;
+  object-fit:contain;
+  border-radius:12px;
+}
+
+/* MOBILE */
+
+@media(max-width:600px) {
+  .topbar { padding:14px 16px; gap:8px; }
+
+  .icon-btn {
+    width:34px;
+    height:34px;
+    font-size:14px;
+  }
+
+  .yt-channel-btn {
+    width:auto;
+    padding:0 11px;
+  }
+
+  .container {
+    width:calc(100% - 22px);
+    padding-top:5px;
+  }
+
+  .song-card {
+    padding:10px;
+    border-radius:21px;
+    margin-bottom:25px;
+  }
+
+  .song-image {
+    border-radius:14px;
+    margin-bottom:15px;
+  }
+
+  .song-title,
+  .youtube-card-title { font-size:15px; }
+
+  .youtube-embed { border-radius:14px; }
+
+  .play-btn {
+    width:43px;
+    height:43px;
+  }
+
+  .volume-wrap {
+    display:inline-flex;
+    font-size:10px;
+    gap:6px;
+  }
+
+  .volume { width:85px; }
+
+  .extra-controls { margin-top:13px; }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  *,*::before,*::after {
+    animation-duration:.01ms!important;
+    animation-iteration-count:1!important;
+    scroll-behavior:auto!important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="stars"></canvas>
+<div class="shooting-star one"></div>
+<div class="shooting-star two"></div>
+
+<!-- SECRET LOCK SCREEN -->
+
+<div id="lockScreen">
+  <div class="lock-box">
+    <div class="lock-heart">♡</div>
+    <h2>A Little Secret</h2>
+    <p>Enter your secret code to unlock</p>
+
+    <input
+      type="password"
+      id="secretInput"
+      placeholder="Enter secret code"
+      autocomplete="off"
+      autocapitalize="off"
+      spellcheck="false"
+    >
+
+    <button id="unlockButton">Unlock</button>
+
+    <p id="errorMessage" aria-live="polite"></p>
+  </div>
+</div>
+
+<!-- TOP BAR -->
+
+<div class="topbar">
+
+  <button class="icon-btn theme-toggle" id="themeToggle"
+    aria-label="Toggle theme" title="Toggle Dark / Light Mode">
+    <span class="icon-sun">☀️</span>
+    <span class="icon-moon">🌙</span>
+  </button>
+
+  <a class="icon-btn yt-channel-btn"
+    href="https://www.youtube.com/@ZHL14625"
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Open YouTube Channel"
+    title="Visit YouTube Channel">
+    <span>☁️🍬</span>
+  </a>
+
+  <a class="icon-btn announce-btn"
+    href="https://zarnal.github.io/ZARNAL/echobae"
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Open link"
+    title="Open EchoBae">
+    <span>📣</span>
+  </a>
+
+</div>
+
+<!-- SONGS -->
+
+<main class="container">
+
+  <!-- SONG ONE -->
+
+  <section class="song-card" data-title="Meri Zarna">
+
+    <img
+      class="song-image"
+      src="https://github.com/user-attachments/assets/68ba5f4a-4aa0-4b61-b9ba-850c2f122170"
+      alt="Meri Zarna photograph"
+    >
+
+    <div class="player">
+
+      <div class="song-heading">
+        <div class="song-title">Meri Zarna ♡</div>
+      </div>
+
+      <div class="player-controls">
+
+        <button class="play-btn" aria-label="Play Meri Zarna">▶</button>
+
+        <span class="mp3-loader" aria-label="Loading song"></span>
+
+        <div class="progress-area">
+
+          <div class="timeline">
+            <div class="buffer-track" title="Buffered audio">
+              <span class="buffer-fill"></span>
+            </div>
+
+            <input
+              class="progress"
+              type="range"
+              min="0"
+              max="1000"
+              value="0"
+              aria-label="Song progress"
+            >
+          </div>
+
+          <div class="time">
+            <span class="current">0:00</span>
+            <span class="duration">0:00</span>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="buffer-status">
+        <span class="buffer-label">Ready</span>
+        <span class="buffer-percent">0% buffered</span>
+      </div>
+
+      <div class="extra-controls">
+
+        <div class="control-group">
+          <span class="volume-wrap">
+            VOL
+            <input class="volume" type="range"
+              min="0" max="1" step="0.01" value="0.8"
+              aria-label="Volume">
+          </span>
+        </div>
+
+        <div class="control-group">
+
+          <button class="small-control repeat-btn"
+            title="Repeat song" aria-label="Repeat song">↻</button>
+
+          <a class="small-control download-btn"
+            href="https://github.com/user-attachments/files/34280216/MeriZarna.mp3"
+            download="MeriZarna.mp3"
+            title="Download MP3"
+            aria-label="Download Meri Zarna MP3">⬇</a>
+
+          <a class="small-control youtube-btn"
+            href="https://youtu.be/IL5UfpMJdaQ"
+            target="_blank"
+            rel="noopener noreferrer"
+            title="Watch on YouTube"
+            aria-label="Watch Meri Zarna on YouTube">🎬</a>
+
+        </div>
+      </div>
+
+      <div class="player-message" aria-live="polite"></div>
+
+      <audio preload="metadata" playsinline webkit-playsinline>
+        <source
+          src="https://github.com/user-attachments/files/34280216/MeriZarna.mp3"
+          type="audio/mpeg">
+      </audio>
+
+    </div>
+  </section>
+
+  <!-- SONG TWO -->
+
+  <section class="song-card" data-title="Meri BooBoo">
+
+    <img
+      class="song-image"
+      src="https://github.com/user-attachments/assets/18577837-69c1-4223-94ef-465f1fd54f4f"
+      alt="Meri BooBoo photograph"
+    >
+
+    <div class="player">
+
+      <div class="song-heading">
+        <div class="song-title">Meri BooBoo ♡</div>
+      </div>
+
+      <div class="player-controls">
+
+        <button class="play-btn" aria-label="Play Meri BooBoo">▶</button>
+
+        <span class="mp3-loader" aria-label="Loading song"></span>
+
+        <div class="progress-area">
+
+          <div class="timeline">
+            <div class="buffer-track" title="Buffered audio">
+              <span class="buffer-fill"></span>
+            </div>
+
+            <input
+              class="progress"
+              type="range"
+              min="0"
+              max="1000"
+              value="0"
+              aria-label="Song progress"
+            >
+          </div>
+
+          <div class="time">
+            <span class="current">0:00</span>
+            <span class="duration">0:00</span>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="buffer-status">
+        <span class="buffer-label">Ready</span>
+        <span class="buffer-percent">0% buffered</span>
+      </div>
+
+      <div class="extra-controls">
+
+        <div class="control-group">
+          <span class="volume-wrap">
+            VOL
+            <input class="volume" type="range"
+              min="0" max="1" step="0.01" value="0.8"
+              aria-label="Volume">
+          </span>
+        </div>
+
+        <div class="control-group">
+
+          <button class="small-control repeat-btn"
+            title="Repeat song" aria-label="Repeat song">↻</button>
+
+          <a class="small-control download-btn"
+            href="https://github.com/user-attachments/files/34280233/MeriBooBoo.mp3"
+            download="MeriBooBoo.mp3"
+            title="Download MP3"
+            aria-label="Download Meri BooBoo MP3">⬇</a>
+
+          <a class="small-control youtube-btn"
+            href="https://youtu.be/pFO-afBcDEs"
+            target="_blank"
+            rel="noopener noreferrer"
+            title="Watch on YouTube"
+            aria-label="Watch Meri BooBoo on YouTube">🎬</a>
+
+        </div>
+      </div>
+
+      <div class="player-message" aria-live="polite"></div>
+
+      <audio preload="metadata" playsinline webkit-playsinline>
+        <source
+          src="https://github.com/user-attachments/files/34280233/MeriBooBoo.mp3"
+          type="audio/mpeg">
+      </audio>
+
+    </div>
+  </section>
+
+  <!-- YOUTUBE VIDEO ONE -->
+
+  <section class="song-card youtube-card">
+    <div class="youtube-embed">
+      <iframe
+        src="https://www.youtube-nocookie.com/embed/IL5UfpMJdaQ?enablejsapi=1"
+        title="YouTube video 1"
+        loading="lazy"
+        referrerpolicy="strict-origin-when-cross-origin"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        allowfullscreen>
+      </iframe>
+    </div>
+  </section>
+
+  <!-- YOUTUBE VIDEO TWO -->
+
+  <section class="song-card youtube-card">
+    <div class="youtube-embed">
+      <iframe
+        src="https://www.youtube-nocookie.com/embed/pFO-afBcDEs?enablejsapi=1"
+        title="YouTube video 2"
+        loading="lazy"
+        referrerpolicy="strict-origin-when-cross-origin"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        allowfullscreen>
+      </iframe>
+    </div>
+  </section>
+
+  <!-- BOTTOM ICON -->
+
+  <div class="bottom-icon-wrap">
+    <img
+      class="bottom-icon"
+      src="https://github.com/user-attachments/assets/e0a5b704-28d6-4d0b-81cc-6a9b0175c8f0"
+      alt="Icon"
+    >
+  </div>
+
+</main>
+
+<script>
+
+/* PASSWORD LOCK */
+
+const ENCODED_SECRET = "Ym9vYm9v";
+
+function decodeBase64(str) {
+  try {
+    return decodeURIComponent(atob(str).split('').map(function(c) {
+      return '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2);
+    }).join(''));
+  } catch (e) {
+    return atob(str);
+  }
+}
+
+const lockScreen = document.getElementById("lockScreen");
+const secretInput = document.getElementById("secretInput");
+const errorMessage = document.getElementById("errorMessage");
+
+function unlockPage() {
+  const actualSecret = decodeBase64(ENCODED_SECRET);
+  const enteredValue = secretInput.value.trim().toLowerCase();
+
+  if (enteredValue === actualSecret) {
+    errorMessage.textContent = "";
+    lockScreen.classList.add("unlocked");
+
+    setTimeout(() => {
+      lockScreen.style.display = "none";
+    }, 850);
+
+  } else {
+    errorMessage.textContent = "Wrong code! Try again";
+    secretInput.value = "";
+    secretInput.focus();
+  }
+}
+
+document.getElementById("unlockButton")
+  .addEventListener("click", unlockPage);
+
+secretInput.addEventListener("keydown", e => {
+  if (e.key === "Enter") unlockPage();
+});
+
+
+/* STAR BACKGROUND */
+
+const canvas = document.getElementById("stars");
+const ctx = canvas.getContext("2d");
+
+let stars = [];
+let width = 0;
+let height = 0;
+let dpr = 1;
+let starAnimation = 0;
+
+function resizeStars() {
+  dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+  width = window.innerWidth;
+  height = window.innerHeight;
+
+  canvas.width = width * dpr;
+  canvas.height = height * dpr;
+
+  canvas.style.width = width + "px";
+  canvas.style.height = height + "px";
+
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+  stars = Array.from(
+    { length: Math.min(180, Math.floor(width * height / 7000)) },
+    () => ({
+      x: Math.random() * width,
+      y: Math.random() * height,
+      r: Math.random() * 1.3 + .3,
+      a: Math.random(),
+      s: Math.random() * .018 + .004
+    })
+  );
+}
+
+function drawStars() {
+  ctx.clearRect(0, 0, width, height);
+
+  for (const star of stars) {
+    star.a += star.s;
+
+    ctx.beginPath();
+    ctx.arc(star.x, star.y, star.r, 0, Math.PI * 2);
+
+    ctx.fillStyle =
+      `rgba(220,220,255,${.25 + Math.abs(Math.sin(star.a)) * .75})`;
+
+    ctx.shadowBlur = 7;
+    ctx.shadowColor = "#a9a9ff";
+    ctx.fill();
+  }
+
+  starAnimation = requestAnimationFrame(drawStars);
+}
+
+window.addEventListener("resize", resizeStars);
+
+resizeStars();
+drawStars();
+
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden) {
+    cancelAnimationFrame(starAnimation);
+  } else {
+    cancelAnimationFrame(starAnimation);
+    drawStars();
+  }
+});
+
+
+/* DAY / NIGHT MODE */
+
+const themeToggle = document.getElementById("themeToggle");
+
+themeToggle.addEventListener("click", () => {
+  document.body.classList.toggle("light");
+});
+
+
+/* MP3 AUDIO PLAYERS */
+
+const cards = [...document.querySelectorAll(".song-card:not(.youtube-card)")];
+
+const players = cards.map(card =>
+  card.querySelector(".player")
+);
+
+const audios = players.map(player =>
+  player.querySelector("audio")
+);
+
+const states = players.map(() => ({
+  manuallyPaused: false,
+  retryTimer: null,
+  retries: 0,
+  repeat: false
+}));
+
+const STALL_DELAY = 12000;
+const MAX_RECOVERIES = 2;
+
+function fmt(seconds) {
+  if (!Number.isFinite(seconds) || seconds < 0) {
+    return "0:00";
+  }
+
+  return `${Math.floor(seconds / 60)}:${String(
+    Math.floor(seconds % 60)
+  ).padStart(2, "0")}`;
+}
+
+function el(i, selector) {
+  return players[i].querySelector(selector);
+}
+
+function stopRetry(i) {
+  if (states[i].retryTimer) {
+    clearTimeout(states[i].retryTimer);
+  }
+  states[i].retryTimer = null;
+}
+
+function message(i, text, isError = false) {
+  const node = el(i, ".player-message");
+  node.textContent = text;
+  node.classList.toggle("error", isError);
+}
+
+function loading(i, text) {
+  el(i, ".mp3-loader").classList.add("active");
+
+  const label = el(i, ".buffer-label");
+  label.textContent = text;
+  label.classList.add("loading");
+
+  message(i, text);
+}
+
+function ready(i, text = "Ready") {
+  el(i, ".mp3-loader").classList.remove("active");
+
+  const label = el(i, ".buffer-label");
+  label.textContent = text;
+  label.classList.remove("loading");
+
+  stopRetry(i);
+}
+
+function bufferedPercent(audio) {
+  if (!audio.buffered || audio.buffered.length === 0 ||
+      !Number.isFinite(audio.duration) || audio.duration <= 0) {
+    return 0;
+  }
+
+  let total = 0;
+
+  for (let n = 0; n < audio.buffered.length; n++) {
+    total += audio.buffered.end(n) - audio.buffered.start(n);
+  }
+
+  return Math.max(0, Math.min(100, total / audio.duration * 100));
+}
+
+function update(i) {
+  const audio = audios[i];
+  const duration = audio.duration;
+
+  el(i, ".current").textContent = fmt(audio.currentTime);
+  el(i, ".duration").textContent = fmt(duration);
+
+  if (Number.isFinite(duration) && duration > 0) {
+    el(i, ".progress").value =
+      String(audio.currentTime / duration * 1000);
+  }
+
+  const percent = bufferedPercent(audio);
+
+  el(i, ".buffer-fill").style.width = percent + "%";
+
+  el(i, ".buffer-percent").textContent =
+    Math.round(percent) + "% buffered";
+
+  el(i, ".play-btn").textContent =
+    audio.paused ? "▶" : "Ⅱ";
+
+  el(i, ".repeat-btn").classList.toggle(
+    "active",
+    states[i].repeat
+  );
+
+  el(i, ".repeat-btn").textContent =
+    states[i].repeat ? "↻ 1" : "↻";
+}
+
+
+/* AUTOMATIC BUFFER RECOVERY */
+
+function scheduleRecovery(i) {
+  const state = states[i];
+  const audio = audios[i];
+
+  stopRetry(i);
+
+  if (state.manuallyPaused || audio.paused) return;
+
+  state.retryTimer = setTimeout(() => {
+    if (audio.paused || state.manuallyPaused) return;
+
+    if (state.retries >= MAX_RECOVERIES) {
+      ready(i, "Still buffering — tap play again");
+      message(
+        i,
+        "Connection is taking too long. Try playing again.",
+        true
+      );
+      return;
+    }
+
+    state.retries++;
+    reloadAudio(i, true, true);
+
+  }, STALL_DELAY);
+}
+
+
+/* ONLY ONE MP3 SONG PLAYS AT A TIME */
+
+function pauseOthers(current) {
+  audios.forEach((audio, i) => {
+    if (i !== current) {
+      audio.pause();
+      states[i].manuallyPaused = true;
+      stopRetry(i);
+      ready(i, "Paused");
+      update(i);
+    }
+  });
+}
+
+async function playAudio(i) {
+  const audio = audios[i];
+  const state = states[i];
+
+  pauseOthers(i);
+  state.manuallyPaused = false;
+
+  if (audio.error) {
+    reloadAudio(i, true, false);
+    return;
+  }
+
+  if (audio.readyState < 2) {
+    loading(i, "Loading audio…");
+    scheduleRecovery(i);
+  }
+
+  try {
+    await audio.play();
+    update(i);
+  } catch (err) {
+    stopRetry(i);
+
+    if (err.name === "NotAllowedError") {
+      ready(i, "Tap play to start");
+      message(
+        i,
+        "Your browser blocked playback. Tap Play again.",
+        true
+      );
+    } else if (err.name !== "AbortError") {
+      ready(i, "Playback failed");
+      message(
+        i,
+        "Could not play this MP3. Check the link or connection.",
+        true
+      );
+      console.error(err);
+    }
+  }
+}
+
+function pauseAudio(i) {
+  states[i].manuallyPaused = true;
+  audios[i].pause();
+  stopRetry(i);
+  ready(i, "Paused");
+  update(i);
+}
+
+
+/* RELOAD AUDIO */
+
+function reloadAudio(i, resume = true, automatic = false) {
+  const audio = audios[i];
+  const state = states[i];
+
+  const position =
+    Number.isFinite(audio.currentTime) ? audio.currentTime : 0;
+
+  const shouldResume = resume && !state.manuallyPaused;
+
+  stopRetry(i);
+
+  if (!automatic) state.retries = 0;
+
+  loading(
+    i,
+    automatic ? "Recovering connection…" : "Reloading audio…"
+  );
+
+  audio.pause();
+
+  const restore = () => {
+    if (Number.isFinite(audio.duration) && audio.duration > 0) {
+      try {
+        audio.currentTime = Math.min(position, audio.duration);
+      } catch (e) {}
+    }
+
+    update(i);
+
+    if (shouldResume && !state.manuallyPaused) {
+      playAudio(i);
+    } else {
+      ready(i, "Ready");
+    }
+  };
+
+  audio.addEventListener("loadedmetadata", restore, { once: true });
+  audio.load();
+
+  if (shouldResume) scheduleRecovery(i);
+}
+
+
+/* CONNECT MP3 PLAYER EVENTS */
+
+players.forEach((player, i) => {
+  const audio = audios[i];
+  const state = states[i];
+
+  el(i, ".play-btn").addEventListener("click", () => {
+    audio.paused ? playAudio(i) : pauseAudio(i);
+  });
+
+  el(i, ".progress").addEventListener("input", e => {
+    if (Number.isFinite(audio.duration) && audio.duration > 0) {
+      audio.currentTime =
+        Number(e.target.value) / 1000 * audio.duration;
+    }
+  });
+
+  el(i, ".volume").addEventListener("input", e => {
+    audio.volume = Number(e.target.value);
+  });
+
+  el(i, ".repeat-btn").addEventListener("click", () => {
+    state.repeat = !state.repeat;
+    audio.loop = state.repeat;
+    update(i);
+
+    message(
+      i,
+      state.repeat ? "Repeat is on" : "Repeat is off"
+    );
+  });
+
+  audio.addEventListener("loadstart", () => {
+    if (!audio.paused) loading(i, "Connecting…");
+  });
+
+  [
+    "loadedmetadata",
+    "durationchange",
+    "progress",
+    "timeupdate",
+    "seeked",
+    "canplaythrough"
+  ].forEach(event => {
+    audio.addEventListener(event, () => update(i));
+  });
+
+  audio.addEventListener("canplay", () => {
+    if (!audio.paused) {
+      ready(i, "Playing");
+    } else if (!state.retryTimer) {
+      ready(i, "Ready");
+    }
+    update(i);
+  });
+
+  audio.addEventListener("playing", () => {
+    state.retries = 0;
+    ready(i, "Playing");
+    message(i, "");
+    update(i);
+  });
+
+  audio.addEventListener("waiting", () => {
+    if (!audio.paused) {
+      loading(i, "Buffering…");
+      scheduleRecovery(i);
+    }
+  });
+
+  audio.addEventListener("stalled", () => {
+    if (!audio.paused) {
+      loading(i, "Connection stalled…");
+      scheduleRecovery(i);
+    }
+  });
+
+  audio.addEventListener("pause", () => {
+    stopRetry(i);
+    update(i);
+  });
+
+  audio.addEventListener("ended", () => {
+    stopRetry(i);
+
+    if (!state.repeat) {
+      state.manuallyPaused = true;
+      ready(i, "Finished");
+      message(i, "Song finished ♡");
+      update(i);
+    }
+  });
+
+  audio.addEventListener("error", () => {
+    stopRetry(i);
+    const code = audio.error?.code;
+
+    let errorText =
+      "Audio could not be loaded. Check the MP3 link or internet connection.";
+
+    if (code === 2) {
+      errorText = "Network error. Check your internet and try again.";
+    } else if (code === 3) {
+      errorText = "This MP3 could not be decoded by the browser.";
+    } else if (code === 4) {
+      errorText = "Audio source unavailable or unsupported.";
+    }
+
+    ready(i, "Could not load");
+    message(i, errorText, true);
+    console.error(errorText);
+  });
+
+  update(i);
+});
+
+
+/* CLEAN UP WHEN PAGE IS LEFT */
+
+window.addEventListener("pagehide", () => {
+  audios.forEach((audio, i) => {
+    audio.pause();
+    stopRetry(i);
+  });
+});
+
+
+/* ONLY ONE YOUTUBE VIDEO PLAYS AT A TIME */
+
+const youtubeFrames = [
+  ...document.querySelectorAll(".youtube-card iframe")
+];
+
+let youtubePlayers = [];
+
+function onYouTubeIframeAPIReady() {
+  youtubePlayers = youtubeFrames.map((frame, index) => {
+    return new YT.Player(frame, {
+      events: {
+        onStateChange: event => {
+          if (event.data === YT.PlayerState.PLAYING) {
+            youtubePlayers.forEach((player, otherIndex) => {
+              if (
+                otherIndex !== index &&
+                player &&
+                typeof player.pauseVideo === "function"
+              ) {
+                player.pauseVideo();
+              }
+            });
+          }
+        }
+      }
+    });
+  });
+}
+
+// Load YouTube's official IFrame Player API.
+const youtubeApiScript = document.createElement("script");
+youtubeApiScript.src = "https://www.youtube.com/iframe_api";
+document.head.appendChild(youtubeApiScript);
+
+</script>
+</body>
+</html>
