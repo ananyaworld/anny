@@ -586,17 +586,36 @@ body.light .theme-toggle .icon-moon {
 }
 
 
-/* RANDOM GIF GIFT CARD */
-.gif-card { text-align:center; }
-.gif-card h2 { font-size:clamp(19px,4vw,24px); margin:4px 0 8px; }
-.gif-card .gif-subtitle { color:var(--muted); font-size:12px; margin-bottom:17px; }
-.gif-frame { display:block; width:min(100%,440px); height:300px; margin:0 auto; padding:8px; border:1px solid var(--border); border-radius:19px; background:rgba(0,0,0,.16); cursor:pointer; overflow:hidden; }
-.gif-frame img { display:block; width:100%; height:100%; object-fit:contain; border-radius:12px; }
-.gif-frame:focus-visible { outline:2px solid var(--accent); outline-offset:4px; }
-.gif-codebox { margin:15px auto 0; max-width:440px; padding:12px 14px; border:1px solid var(--border); border-radius:12px; background:rgba(0,0,0,.2); color:var(--accent); text-align:left; font:12px/1.6 ui-monospace,SFMono-Regular,Consolas,monospace; overflow-wrap:anywhere; }
-.gif-codebox .prompt { color:var(--muted); }
-.gif-hint { margin-top:10px; color:var(--muted); font-size:10px; }
-@media(max-width:600px) { .gif-frame { height:260px; } }
+/* RANDOM GIF ON THE LOCK SCREEN */
+.lock-gif-frame {
+  display:block;
+  width:100%;
+  height:175px;
+  margin:0 auto 16px;
+  padding:6px;
+  border:1px solid rgba(255,255,255,.15);
+  border-radius:16px;
+  background:rgba(0,0,0,.2);
+  cursor:pointer;
+  overflow:hidden;
+}
+.lock-gif-frame img {
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  border-radius:11px;
+}
+.lock-gif-hint {
+  color:#b9a9ce;
+  font-size:10px;
+  margin:-7px 0 14px;
+}
+.lock-box { max-height:calc(100vh - 24px); overflow-y:auto; }
+@media(max-width:600px) {
+  .lock-box { padding:25px 20px; }
+  .lock-gif-frame { height:145px; }
+}
 
 /* MOBILE */
 
@@ -673,6 +692,11 @@ body.light .theme-toggle .icon-moon {
     <div class="lock-heart">♡</div>
     <h2>A Little Secret</h2>
     <p>Enter your secret code to unlock</p>
+
+    <button class="lock-gif-frame" id="randomGifButton" type="button" aria-label="Show another random GIF">
+      <img id="randomGifImage" alt="A cute animated surprise">
+    </button>
+    <p class="lock-gif-hint">tap the GIF for another surprise ♡</p>
 
     <input
       type="password"
@@ -808,19 +832,6 @@ body.light .theme-toggle .icon-moon {
     </div>
   </section>
 
-
-  <!-- RANDOM GIF GIFT CARD -->
-  <section class="song-card gif-card" aria-label="Random GIF surprise">
-    <h2>A Little Surprise for You ♡</h2>
-    <p class="gif-subtitle">A tiny collection of moments, picked just for you</p>
-    <button class="gif-frame" id="randomGifButton" type="button" aria-label="Show another random GIF">
-      <img id="randomGifImage" alt="A cute animated surprise" loading="lazy">
-    </button>
-    <div class="gif-codebox" aria-live="polite">
-      <span class="prompt">&gt; </span><span id="gifCodeText">const surprise = "just for you ♡";</span>
-    </div>
-    <p class="gif-hint">tap the GIF to change it ✨</p>
-  </section>
 
 </main>
 
@@ -1392,7 +1403,6 @@ const surpriseGifs = [
 ];
 const randomGifImage = document.getElementById("randomGifImage");
 const randomGifButton = document.getElementById("randomGifButton");
-const gifCodeText = document.getElementById("gifCodeText");
 let previousGifIndex = -1;
 
 function showRandomGif() {
@@ -1405,7 +1415,6 @@ function showRandomGif() {
   }
   previousGifIndex = nextIndex;
   randomGifImage.src = surpriseGifs[nextIndex];
-  gifCodeText.textContent = 'const surprise = "gif_' + String(nextIndex + 1).padStart(2, "0") + ' ♡";';
 }
 randomGifButton.addEventListener("click", showRandomGif);
 showRandomGif();
