@@ -586,35 +586,74 @@ body.light .theme-toggle .icon-moon {
 }
 
 
-/* RANDOM GIF ON THE LOCK SCREEN */
+/* APPLE-INSPIRED GLASS LOCK CARD + NATURAL-SIZE GIF */
+.lock-box {
+  max-height:calc(100vh - 24px);
+  overflow-y:auto;
+  border:1px solid rgba(255,255,255,.2);
+  background:
+    linear-gradient(145deg,rgba(255,255,255,.13),rgba(255,255,255,.035) 48%,rgba(183,148,255,.075)),
+    rgba(18,16,28,.48);
+  backdrop-filter:blur(34px) saturate(165%);
+  -webkit-backdrop-filter:blur(34px) saturate(165%);
+  box-shadow:
+    0 28px 90px rgba(0,0,0,.48),
+    inset 0 1px 0 rgba(255,255,255,.16),
+    inset 0 -1px 0 rgba(255,255,255,.04);
+}
 .lock-gif-frame {
-  display:block;
-  width:100%;
-  height:175px;
-  margin:0 auto 16px;
-  padding:6px;
-  border:1px solid rgba(255,255,255,.15);
-  border-radius:16px;
-  background:rgba(0,0,0,.2);
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:fit-content;
+  max-width:100%;
+  height:auto;
+  margin:0 auto 13px;
+  padding:0;
+  border:0;
+  border-radius:18px;
+  background:transparent;
   cursor:pointer;
-  overflow:hidden;
+  overflow:visible;
+  vertical-align:middle;
+  -webkit-tap-highlight-color:transparent;
+  transition:transform .35s ease,filter .35s ease;
+}
+.lock-gif-frame:hover {
+  transform:translateY(-2px) scale(1.015);
+  filter:drop-shadow(0 12px 25px rgba(198,164,255,.18));
+}
+.lock-gif-frame:active { transform:scale(.975); }
+.lock-gif-frame:focus-visible {
+  outline:2px solid rgba(224,203,255,.8);
+  outline-offset:5px;
 }
 .lock-gif-frame img {
   display:block;
-  width:100%;
-  height:100%;
+  width:auto;
+  height:auto;
+  max-width:100%;
+  max-height:clamp(115px,25vh,215px);
   object-fit:contain;
-  border-radius:11px;
+  border-radius:16px;
+  background:transparent;
+  box-shadow:0 12px 32px rgba(0,0,0,.18);
+  opacity:1;
+  transition:opacity .25s ease;
 }
+.lock-gif-frame img.is-changing { opacity:.35; }
 .lock-gif-hint {
-  color:#b9a9ce;
+  color:rgba(225,214,244,.72);
   font-size:10px;
-  margin:-7px 0 14px;
+  letter-spacing:.025em;
+  margin:-3px 0 15px;
 }
-.lock-box { max-height:calc(100vh - 24px); overflow-y:auto; }
 @media(max-width:600px) {
-  .lock-box { padding:25px 20px; }
-  .lock-gif-frame { height:145px; }
+  .lock-box { padding:27px 20px; }
+  .lock-gif-frame img { max-height:clamp(105px,21vh,175px); }
+}
+@media(prefers-reduced-motion:reduce) {
+  .lock-gif-frame,.lock-gif-frame img { transition:none; }
 }
 
 /* MOBILE */
@@ -1414,7 +1453,18 @@ function showRandomGif() {
     }
   }
   previousGifIndex = nextIndex;
-  randomGifImage.src = surpriseGifs[nextIndex];
+  randomGifImage.classList.add("is-changing");
+  const nextSource = surpriseGifs[nextIndex];
+  const preload = new Image();
+  preload.onload = () => {
+    randomGifImage.src = nextSource;
+    randomGifImage.classList.remove("is-changing");
+  };
+  preload.onerror = () => {
+    randomGifImage.src = nextSource;
+    randomGifImage.classList.remove("is-changing");
+  };
+  preload.src = nextSource;
 }
 randomGifButton.addEventListener("click", showRandomGif);
 showRandomGif();
