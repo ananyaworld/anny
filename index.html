@@ -2293,6 +2293,8 @@ players.forEach((player, i) => {
 /* BIRTHDAY COUNTDOWN + ONE PERSONAL MESSAGE PER INDIA CALENDAR DAY */
 (function initBirthdayCountdown() {
   const birthdayTarget = Date.UTC(2026, 11, 19, 0, 0, 0) - (5.5 * 60 * 60 * 1000);
+  // One message for each date from 4–18 December (India time).
+  // The final two notes are reserved for the two-day and one-day countdown.
   const dayMessages = [
     "Ananya, the countdown begins… I hope today gives you a hundred little reasons to smile. ♡",
     "A tiny reminder: your smile makes ordinary days feel special.",
@@ -2308,8 +2310,6 @@ players.forEach((player, i) => {
     "May today be gentle with you and full of tiny moments worth remembering.",
     "Your presence is a gift. I hope you feel appreciated every single day.",
     "Two days closer to celebrating the day the world got you. ♡",
-    "One more sleep closer to your birthday month’s sweetest moment.",
-    "Tomorrow is your day. I hope your heart is already feeling celebrated.",
     "It's almost time, Ananya. Save your biggest smile for tomorrow. ♡"
   ];
   const countdown = document.getElementById("birthdayCountdown");
@@ -2325,8 +2325,11 @@ players.forEach((player, i) => {
   const daysUntil = Math.round((birthdayDate - localDate) / 86400000);
 
   if (daysUntil > 0) {
-    const messageIndex = Math.max(0, Math.min(dayMessages.length - 1, 17 - daysUntil));
-    message.textContent = dayMessages[messageIndex];
+    // 15 daily notes map exactly to 4–18 December; no clamping/repeating.
+    const messageIndex = 18 - daysUntil; // 4 Dec => 0, 18 Dec => 14
+    message.textContent = (messageIndex >= 0 && messageIndex < dayMessages.length)
+      ? dayMessages[messageIndex]
+      : "";
   } else {
     message.textContent = daysUntil === 0
       ? "HAPPY BIRTHDAY, ANANYA! Today is all about you. Keep shining, keep smiling. I hope your day feels as beautiful as your heart. ♡"
