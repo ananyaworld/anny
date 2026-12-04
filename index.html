@@ -2349,13 +2349,23 @@ players.forEach((player, i) => {
     const month = Number(local.month);
     const day = Number(local.day);
 
+    // Restore the countdown tiles after the birthday so the timer keeps working
+    // if the page remains open when the date changes from 19 to 20 December.
     if (month === 12 && day === 19) {
       countdown.innerHTML = '<span class="birthday-today">IT’S YOUR DAY ✨</span>';
       return;
     }
 
+    const countdownMarkup = '<div class="countdown-tile"><strong id="countDays">--</strong><small>Days</small></div>' +
+      '<div class="countdown-tile"><strong id="countHours">--</strong><small>Hours</small></div>' +
+      '<div class="countdown-tile"><strong id="countMinutes">--</strong><small>Minutes</small></div>' +
+      '<div class="countdown-tile"><strong id="countSeconds">--</strong><small>Seconds</small></div>';
+    if (!document.getElementById("countDays")) {
+      countdown.innerHTML = countdownMarkup;
+    }
+
     // Always count toward the next 19 December, including after this year's birthday.
-    const nextBirthdayYear = (month > 12 || (month === 12 && day > 19)) ? year + 1 : year;
+    const nextBirthdayYear = (month === 12 && day > 19) ? year + 1 : year;
     const birthdayTarget = Date.UTC(nextBirthdayYear, 11, 19, 0, 0, 0) - (5.5 * 60 * 60 * 1000);
     let remaining = Math.max(0, birthdayTarget - Date.now());
     const days = Math.floor(remaining / 86400000);
