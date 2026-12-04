@@ -1277,6 +1277,131 @@ body.light .theme-toggle .icon-moon {
   #lockScreen .lock-box #unlockButton { transition:none; }
 }
 
+
+/* APPLE-STYLE LIQUID GLASS PASSCODE — final polish, lock-screen only */
+#lockScreen {
+  background:
+    radial-gradient(ellipse at 50% 0%,rgba(255,255,255,.98) 0%,rgba(255,255,255,.58) 32%,transparent 66%),
+    radial-gradient(ellipse at 12% 75%,rgba(112,177,255,.17),transparent 42%),
+    radial-gradient(ellipse at 88% 72%,rgba(190,157,255,.16),transparent 40%),
+    linear-gradient(145deg,#f8fbff 0%,#f2f5fa 48%,#f7f5fb 100%);
+}
+#lockScreen::before {
+  animation:glassGlowDrift 13s ease-in-out infinite alternate;
+}
+#lockScreen::after {
+  width:360px;
+  height:360px;
+  right:-190px;
+  bottom:-190px;
+  background:radial-gradient(circle,rgba(121,169,255,.17),rgba(177,151,255,.06) 42%,transparent 72%);
+  animation:glassGlowDrift 16s ease-in-out infinite alternate-reverse;
+}
+@keyframes glassGlowDrift {
+  from { transform:translate3d(-8px,0,0) scale(.96); }
+  to { transform:translate3d(12px,14px,0) scale(1.06); }
+}
+#lockScreen .lock-box {
+  width:min(100%,382px);
+  max-width:382px;
+  padding:34px 28px 27px;
+  border:1px solid rgba(255,255,255,.88);
+  border-radius:34px;
+  background:
+    linear-gradient(145deg,rgba(255,255,255,.84),rgba(255,255,255,.56)),
+    rgba(255,255,255,.64);
+  box-shadow:
+    0 34px 100px rgba(48,66,100,.13),
+    0 10px 30px rgba(72,91,128,.07),
+    inset 0 1px 0 rgba(255,255,255,.98),
+    inset 0 -1px 0 rgba(255,255,255,.42);
+  backdrop-filter:blur(48px) saturate(190%);
+  -webkit-backdrop-filter:blur(48px) saturate(190%);
+}
+#lockScreen .lock-box::before {
+  left:9%;
+  right:9%;
+  height:1px;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,1) 25%,rgba(255,255,255,1) 75%,transparent);
+}
+#lockScreen .lock-heart {
+  width:58px;
+  height:58px;
+  margin-bottom:17px;
+  border:1px solid rgba(255,255,255,.96);
+  border-radius:20px;
+  color:#0878e8;
+  background:linear-gradient(145deg,rgba(255,255,255,.98),rgba(231,241,255,.82));
+  box-shadow:0 10px 28px rgba(48,126,220,.12),inset 0 1px 0 #fff;
+}
+#lockScreen .lock-box h2 {
+  font-size:28px;
+  letter-spacing:-1.15px;
+}
+#lockScreen .lock-box > p:not(.lock-gif-hint):not(#errorMessage) {
+  color:#777f8c;
+}
+#lockScreen .lock-box .lock-gif-frame {
+  filter:drop-shadow(0 12px 24px rgba(65,84,122,.12));
+}
+#lockScreen .lock-box .lock-gif-hint {
+  color:#858c98;
+}
+#lockScreen .countdown-tile {
+  border:1px solid rgba(255,255,255,.94);
+  background:linear-gradient(145deg,rgba(255,255,255,.82),rgba(238,243,250,.62));
+  box-shadow:0 8px 22px rgba(56,76,112,.055),inset 0 1px 0 rgba(255,255,255,.98);
+  backdrop-filter:blur(24px) saturate(180%);
+  -webkit-backdrop-filter:blur(24px) saturate(180%);
+}
+#lockScreen .daily-message-card {
+  border:1px solid rgba(255,255,255,.92);
+  background:linear-gradient(145deg,rgba(255,255,255,.78),rgba(239,243,250,.58));
+  box-shadow:0 8px 24px rgba(56,76,112,.045),inset 0 1px 0 rgba(255,255,255,.98);
+  backdrop-filter:blur(24px) saturate(175%);
+  -webkit-backdrop-filter:blur(24px) saturate(175%);
+}
+#lockScreen .lock-box #secretInput {
+  border:1px solid rgba(255,255,255,.96);
+  border-radius:16px;
+  background:rgba(255,255,255,.66);
+  box-shadow:0 5px 16px rgba(45,64,98,.045),inset 0 1px 2px rgba(54,73,107,.035);
+}
+#lockScreen .lock-box #secretInput:focus {
+  border-color:rgba(0,113,227,.42);
+  background:rgba(255,255,255,.9);
+  box-shadow:0 0 0 4px rgba(0,113,227,.09),0 7px 20px rgba(45,103,177,.07),inset 0 1px 2px rgba(54,73,107,.025);
+}
+#lockScreen .lock-box #unlockButton {
+  border:1px solid rgba(255,255,255,.42);
+  border-radius:16px;
+  background:linear-gradient(180deg,#2995ff 0%,#0878e8 52%,#0067d5 100%);
+  box-shadow:0 10px 24px rgba(0,113,227,.23),inset 0 1px 0 rgba(255,255,255,.42);
+  letter-spacing:-.12px;
+}
+#lockScreen .lock-box #unlockButton:hover {
+  box-shadow:0 13px 29px rgba(0,113,227,.28),inset 0 1px 0 rgba(255,255,255,.48);
+}
+#lockScreen .lock-box #unlockButton:focus-visible {
+  outline:3px solid rgba(0,113,227,.22);
+  outline-offset:3px;
+}
+@media(max-width:600px) {
+  #lockScreen .lock-box {
+    width:min(100%,360px);
+    padding:28px 21px 23px;
+    border-radius:30px;
+  }
+  #lockScreen .lock-heart {
+    width:52px;
+    height:52px;
+    border-radius:18px;
+  }
+}
+@media(prefers-reduced-motion:reduce) {
+  #lockScreen::before,#lockScreen::after { animation:none; }
+}
+
 </style>
 </head>
 
