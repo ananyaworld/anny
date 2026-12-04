@@ -2326,7 +2326,7 @@ players.forEach((player, i) => {
 
   if (daysUntil > 0) {
     // 15 daily notes map exactly to 4–18 December; no clamping/repeating.
-    const messageIndex = 18 - daysUntil; // 4 Dec => 0, 18 Dec => 14
+    const messageIndex = 15 - daysUntil; // 4 Dec => 0, 18 Dec => 14
     message.textContent = (messageIndex >= 0 && messageIndex < dayMessages.length)
       ? dayMessages[messageIndex]
       : "";
