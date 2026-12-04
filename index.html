@@ -1404,7 +1404,7 @@ body.light .theme-toggle .icon-moon {
 
 
 
-/* CALM RGB EDGE LIGHT — passcode card only */
+/* THIN RGB BORDER ONLY — passcode card edge, transparent center */
 #lockScreen .lock-box {
   position:relative;
   isolation:isolate;
@@ -1413,39 +1413,38 @@ body.light .theme-toggle .icon-moon {
   content:"";
   position:absolute;
   inset:0;
-  z-index:2;
-  padding:1.5px;
+  z-index:3;
+  padding:1px;
   border-radius:inherit;
   pointer-events:none;
-  background:
-    linear-gradient(transparent,transparent) padding-box,
-    conic-gradient(
-      from 0deg,
-      rgba(91,166,255,.78),
-      rgba(177,139,255,.72),
-      rgba(255,157,198,.68),
-      rgba(111,213,220,.68),
-      rgba(91,166,255,.78)
-    ) border-box;
-  border:1.5px solid transparent;
-  opacity:.72;
-  filter:hue-rotate(0deg);
+  background:conic-gradient(
+    from 0deg,
+    rgba(91,166,255,.72),
+    rgba(177,139,255,.68),
+    rgba(255,157,198,.64),
+    rgba(111,213,220,.64),
+    rgba(91,166,255,.72)
+  );
+  -webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
+  -webkit-mask-composite:xor;
+  mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
+  mask-composite:exclude;
+  opacity:.7;
   animation:calmRgbBorder 22s linear infinite,calmRgbBreath 7s ease-in-out infinite;
 }
 @keyframes calmRgbBorder {
   to { filter:hue-rotate(360deg); }
 }
 @keyframes calmRgbBreath {
-  0%,100% { opacity:.48; }
-  50% { opacity:.82; }
+  0%,100% { opacity:.42; }
+  50% { opacity:.72; }
 }
 @media(prefers-reduced-motion:reduce) {
   #lockScreen .lock-box::after {
     animation:none;
-    opacity:.68;
+    opacity:.62;
   }
 }
-
 </style>
 </head>
 
