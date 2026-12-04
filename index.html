@@ -1445,6 +1445,171 @@ body.light .theme-toggle .icon-moon {
     opacity:.62;
   }
 }
+
+/* REFINED APPLE-INSPIRED PASSCODE — restrained spacing, typography and controls */
+#lockScreen {
+  padding:22px;
+  background:
+    radial-gradient(ellipse at 50% 8%,rgba(255,255,255,.98),transparent 58%),
+    radial-gradient(ellipse at 8% 82%,rgba(117,174,255,.13),transparent 38%),
+    radial-gradient(ellipse at 92% 78%,rgba(185,164,255,.12),transparent 38%),
+    linear-gradient(155deg,#fbfcff 0%,#f3f6fb 54%,#f7f6fb 100%);
+}
+#lockScreen .lock-box {
+  width:min(100%,370px);
+  max-width:370px;
+  padding:30px 26px 25px;
+  border-radius:30px;
+  border:1px solid rgba(255,255,255,.96);
+  background:linear-gradient(150deg,rgba(255,255,255,.91),rgba(255,255,255,.72));
+  box-shadow:
+    0 28px 78px rgba(37,54,83,.105),
+    0 5px 18px rgba(37,54,83,.045),
+    inset 0 1px 0 rgba(255,255,255,.98);
+  backdrop-filter:blur(40px) saturate(175%);
+  -webkit-backdrop-filter:blur(40px) saturate(175%);
+}
+#lockScreen .lock-heart {
+  width:50px;
+  height:50px;
+  margin-bottom:14px;
+  border-radius:16px;
+  color:#0878e8;
+  background:linear-gradient(145deg,#fff,#edf5ff);
+  box-shadow:0 7px 20px rgba(0,113,227,.085),inset 0 1px 0 #fff;
+  font-size:24px;
+}
+#lockScreen .lock-box h2 {
+  margin-bottom:6px;
+  color:#1d1d1f;
+  font-size:26px;
+  font-weight:650;
+  letter-spacing:-.95px;
+}
+#lockScreen .lock-box > p:not(.lock-gif-hint):not(#errorMessage) {
+  margin-bottom:14px;
+  color:#747b87;
+  font-size:12px;
+  line-height:1.55;
+}
+#lockScreen .lock-box .lock-gif-frame {
+  margin-bottom:6px;
+  filter:drop-shadow(0 8px 18px rgba(45,65,100,.09));
+}
+#lockScreen .lock-box .lock-gif-hint {
+  margin-bottom:14px;
+  color:#858c98;
+  font-size:10px;
+}
+#lockScreen .lock-box #secretInput {
+  min-height:47px;
+  margin-bottom:10px;
+  padding:13px 15px;
+  border:1px solid rgba(73,91,120,.13);
+  border-radius:13px;
+  background:rgba(248,250,253,.88);
+  color:#1d1d1f;
+  font-size:14px;
+  letter-spacing:.045em;
+  box-shadow:inset 0 1px 2px rgba(35,52,78,.025);
+}
+#lockScreen .lock-box #secretInput:focus {
+  border-color:rgba(0,113,227,.48);
+  background:#fff;
+  outline:0;
+  box-shadow:0 0 0 3px rgba(0,113,227,.10),0 4px 13px rgba(35,75,130,.045);
+}
+#lockScreen .lock-box #unlockButton {
+  min-height:47px;
+  padding:13px 16px;
+  border:1px solid rgba(255,255,255,.45);
+  border-radius:13px;
+  background:linear-gradient(180deg,#258cf4 0%,#0875df 100%);
+  color:#fff;
+  font-size:14px;
+  font-weight:650;
+  box-shadow:0 7px 17px rgba(0,113,227,.19),inset 0 1px 0 rgba(255,255,255,.35);
+}
+#lockScreen .lock-box #unlockButton:hover {
+  filter:brightness(1.035);
+  transform:translateY(-1px);
+  box-shadow:0 9px 21px rgba(0,113,227,.23),inset 0 1px 0 rgba(255,255,255,.4);
+}
+#lockScreen .lock-box #unlockButton:active {
+  transform:scale(.985);
+}
+#lockScreen .birthday-area {
+  margin:12px auto 14px;
+}
+#lockScreen .birthday-countdown {
+  gap:6px;
+}
+#lockScreen .countdown-tile {
+  min-height:61px;
+  border-radius:14px;
+  background:linear-gradient(150deg,rgba(255,255,255,.91),rgba(242,246,251,.78));
+  border:1px solid rgba(255,255,255,.96);
+  box-shadow:0 5px 14px rgba(40,58,88,.045),inset 0 1px 0 #fff;
+}
+#lockScreen .countdown-tile strong {
+  font-size:clamp(21px,5vw,25px);
+  letter-spacing:-1px;
+}
+#lockScreen .countdown-tile small {
+  margin-top:6px;
+  color:#858c98;
+  font-size:7px;
+  letter-spacing:.12em;
+}
+#lockScreen .daily-message-card {
+  padding:11px 13px 12px;
+  border-radius:15px;
+  background:rgba(255,255,255,.68);
+  border:1px solid rgba(255,255,255,.96);
+  box-shadow:0 5px 15px rgba(40,58,88,.035),inset 0 1px 0 #fff;
+}
+#lockScreen .daily-message-label {
+  margin-bottom:6px;
+  font-size:7px;
+  letter-spacing:.16em;
+}
+#lockScreen .birthday-message {
+  color:#454b55;
+  font-size:10px;
+  line-height:1.6;
+}
+#lockScreen .lock-box #errorMessage {
+  margin-top:9px;
+  font-size:11px;
+}
+@media(max-width:600px) {
+  #lockScreen { padding:15px; }
+  #lockScreen .lock-box {
+    width:min(100%,350px);
+    padding:25px 19px 21px;
+    border-radius:27px;
+  }
+  #lockScreen .lock-heart {
+    width:46px;
+    height:46px;
+    margin-bottom:12px;
+    border-radius:15px;
+    font-size:22px;
+  }
+  #lockScreen .lock-box h2 { font-size:24px; }
+  #lockScreen .countdown-tile { min-height:56px; }
+}
+@media(max-height:700px) {
+  #lockScreen .lock-box { padding-top:19px; padding-bottom:17px; }
+  #lockScreen .lock-heart { width:42px; height:42px; margin-bottom:9px; }
+  #lockScreen .birthday-area { margin:8px auto 10px; }
+  #lockScreen .countdown-tile { min-height:49px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  #lockScreen .lock-box #secretInput,
+  #lockScreen .lock-box #unlockButton { transition:none; }
+}
+
 </style>
 </head>
 
