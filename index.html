@@ -898,6 +898,122 @@ body.light .theme-toggle .icon-moon {
     scroll-behavior:auto!important;
   }
 }
+
+/* WHITE APPLE-INSPIRED SECRET PASSCODE SCREEN — isolated to the lock screen */
+#lockScreen {
+  background:
+    radial-gradient(ellipse at 50% 8%, rgba(255,255,255,.98), transparent 58%),
+    linear-gradient(180deg, #fbfbfd 0%, #f5f5f7 100%);
+  color: #1d1d1f;
+}
+#lockScreen .lock-box {
+  width: min(100%, 370px);
+  max-width: 370px;
+  padding: 34px 27px 27px;
+  border: 1px solid rgba(0,0,0,.07);
+  border-radius: 28px;
+  background: rgba(255,255,255,.82);
+  color: #1d1d1f;
+  box-shadow: 0 24px 70px rgba(0,0,0,.09), 0 2px 8px rgba(0,0,0,.035);
+  backdrop-filter: blur(30px) saturate(170%);
+  -webkit-backdrop-filter: blur(30px) saturate(170%);
+}
+#lockScreen .lock-heart {
+  color: #0071e3;
+  text-shadow: none;
+}
+#lockScreen .lock-box h2 {
+  color: #1d1d1f;
+  font-size: 26px;
+  font-weight: 650;
+  letter-spacing: -.8px;
+}
+#lockScreen .lock-box > p:not(.lock-gif-hint):not(#errorMessage) {
+  color: #6e6e73;
+}
+#lockScreen .lock-box .lock-gif-hint {
+  color: #86868b;
+}
+#lockScreen .lock-box #secretInput {
+  color: #1d1d1f;
+  background: rgba(245,245,247,.9);
+  border: 1px solid rgba(0,0,0,.11);
+  border-radius: 13px;
+  box-shadow: inset 0 1px 2px rgba(0,0,0,.025);
+  caret-color: #0071e3;
+}
+#lockScreen .lock-box #secretInput::placeholder {
+  color: #86868b;
+}
+#lockScreen .lock-box #secretInput:focus {
+  border-color: #0071e3;
+  outline: 3px solid rgba(0,113,227,.13);
+}
+#lockScreen .lock-box #unlockButton {
+  color: #fff;
+  background: linear-gradient(180deg, #1685f8 0%, #0071e3 100%);
+  border: 1px solid rgba(0,85,180,.18);
+  border-radius: 13px;
+  box-shadow: 0 5px 14px rgba(0,113,227,.19), inset 0 1px 0 rgba(255,255,255,.25);
+  font-weight: 600;
+}
+#lockScreen .lock-box #unlockButton:hover {
+  filter: brightness(1.04);
+  transform: translateY(-1px);
+}
+#lockScreen .lock-box #errorMessage {
+  color: #d93025;
+}
+#lockScreen .birthday-heading {
+  color: #6e6e73;
+}
+#lockScreen .birthday-sparkle {
+  color: #0071e3;
+}
+#lockScreen .countdown-tile {
+  background: rgba(245,245,247,.82);
+  border: 1px solid rgba(0,0,0,.055);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.9), 0 5px 16px rgba(0,0,0,.035);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+#lockScreen .countdown-tile strong {
+  color: #1d1d1f;
+  text-shadow: none;
+}
+#lockScreen .countdown-tile small,
+#lockScreen .birthday-date {
+  color: #6e6e73;
+}
+#lockScreen .birthday-date span {
+  color: #0071e3;
+}
+#lockScreen .daily-message-card {
+  background: rgba(245,245,247,.72);
+  border: 1px solid rgba(0,0,0,.055);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.9);
+}
+#lockScreen .daily-message-label {
+  color: #6e6e73;
+}
+#lockScreen .daily-message-label span {
+  color: #0071e3;
+}
+#lockScreen .birthday-message {
+  color: #424245;
+}
+#lockScreen .birthday-today {
+  color: #1d1d1f;
+  background: rgba(0,113,227,.07);
+  border: 1px solid rgba(0,113,227,.14);
+}
+@media (max-width: 600px) {
+  #lockScreen .lock-box {
+    width: min(100%, 350px);
+    padding: 27px 21px 23px;
+  }
+}
+
 </style>
 </head>
 
